@@ -5,12 +5,12 @@
     red:'.note-container,.note-detail-mask,#noteContainer,.note-item,[data-note-id]',
     dy:'[data-e2e="note-detail"],[data-e2e="feed-active-video"],[data-e2e="search-card"],[data-aweme-id],a[href*="/note/"],[data-e2e="video-detail"]',
     tt:'[data-e2e="photo-detail"],[data-e2e="explore-item"],[data-e2e="browse-video"],a[href*="/photo/"]',
-    ig:'article',x:'article,[data-testid=tweet]',ks:'.short-video-detail-container',wx:'.feed-item,.finder-feed',fb:'[role=article]'
+    ig:'article',x:'article,[data-testid=tweet]',ks:'.short-video-detail-container',fb:'[role=article]'
   };
   const imgs={
     x:'[data-testid="tweetPhoto"] img[src*="pbs.twimg.com/media/"]',
     red:'.swiper-slide img,.note-slider-img,.media-container img,.img-container img,.cover img',
-    dy:'img[src],img[data-src]',tt:'img[src]',ig:'img[src]',ks:'.swiper-slide img,.atlas img',wx:'.swiper-slide img',fb:'a[href*="/photo"] img'
+    dy:'img[src],img[data-src]',tt:'img[src]',ig:'img[src]',ks:'.swiper-slide img,.atlas img',fb:'a[href*="/photo"] img'
   };
   const near=el=>el.closest(selectors[id]||'article')||el.closest('li,article,[role=article],.short-video-detail-container,ytd-reel-video-renderer,[data-e2e="explore-item"]');
   function cardLink(v){
@@ -258,7 +258,6 @@
         data.title=data.workId?'作品 '+data.workId:'TikTok 作品';data.titleMissing=true;
       }
     }
-    if(id==='wx')data.title||=get('.feed-desc,.finder-desc,.desc,.description');
     data.title||=get('[data-e2e="video-desc"],[data-testid="tweetText"],[data-e2e="search-card-desc"],.note-title,#detail-title,.title,.video-title,.desc,figcaption,h1,h2');
     data.author||=get('[data-e2e="video-author-name"],[data-e2e="browse-username"],.author-name,.username,[data-testid="User-Name"] span');
     if(!data.title && v.localName!=='video')data.title=v.alt||v.querySelector('img')?.alt;
@@ -267,7 +266,7 @@
     data.title=(data.title||'作品').replace(/\s*[-_|]\s*(哔哩哔哩(?:_bilibili)?|小红书|YouTube|TikTok|快手|抖音)$/i,'').trim();
     if(id==='red')data.title=redTitle(data.title);
     if(id!=='ig'&&v.localName!=='video'&&!data.album.length&&!(id==='red'&&(data.videoCover||data.rows.length))){
-      const group=root&&['x','red','fb','wx','ks'].includes(id)?[...root.querySelectorAll(imgs[id])]:[v];
+      const group=root&&['x','red','fb','ks'].includes(id)?[...root.querySelectorAll(imgs[id])]:[v];
       const photos=group.filter(n=>n===v||((n.naturalWidth||n.width)>125 && (n.naturalHeight||n.height)>90 && !n.closest('header,[class*="avatar" i]')));
       const urls=new Set(photos.map(n=>n.currentSrc||n.src).filter(Boolean));
       data.album=[...urls].slice(0,80).map(url=>({still:[url],motion:[]}));

@@ -7,7 +7,6 @@
     tt:/(^|\.)(tiktok(v|cdn|cdn-us|cdn-eu)?|byteoversea|muscdn|ibytedtos|tiktokcdn-eu|tiktokcdn-us|ttwstatic|tiktokv-us)\.com$/i,
     red:/(^|\.)(xhscdn|xiaohongshu|rednote)\.com$/i,
     yt:/(^|\.)(googlevideo|youtube|youtube-nocookie)\.com$/i,
-    wx:/(^|\.)(qq\.com|wechat\.com|qpic\.cn|weixin\.com)$/i,
     ig:/(^|\.)(cdninstagram\.com|instagram\.com|fbcdn\.net)$/i,
     fb:/(^|\.)(facebook\.com|fbcdn\.net)$/i,
     x:/(^|\.)(twimg|x|twitter)\.com$/i

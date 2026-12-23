@@ -138,7 +138,7 @@
         if(post.encrypted||post.isDrm||post.drmType)continue;
         if(hasKey && !x && (post.video||post.images||post.imageList||post.imagePost||post.photoUrl))workId||=key;
         if(!x){
-          const caption=text(post.desc||post.caption?.text||post.objectDesc?.description||post.description||post.caption||post.photoCaption);
+          const caption=text(post.desc||post.caption?.text||post.description||post.caption||post.photoCaption);
           if(site==='kuaishou.com'&&caption&&hasKey&&(post.photoUrl||post.manifest||post.mainMvUrls||post.videoResource||post.photoId)){
             title=caption;workId=key;
           }
@@ -147,7 +147,7 @@
             else title||=text(post.title||post.displayTitle||post.display_title)||caption;
             author||=text(post.author?.nickname||post.author?.nickName||post.author?.uniqueId||post.user?.nickname||post.user?.name||post.userName);
           }
-          if((dy||tt||red||site==='instagram.com'||site==='kuaishou.com'||site==='qq.com') && (post.video||post.images||post.imageList||post.imagePost||post.carousel_media||post.image_post_info||post.image_list))images(post);
+          if((dy||tt||red||site==='instagram.com'||site==='kuaishou.com') && (post.video||post.images||post.imageList||post.imagePost||post.carousel_media||post.image_post_info||post.image_list))images(post);
           if(red || tt){
             const video=post.video||post.videoInfo||post;
             if(video.encrypted||video.isDrm||video.drmType)continue;

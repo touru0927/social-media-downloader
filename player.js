@@ -10,7 +10,6 @@
   const xSite=/(^|\.)(twitter|x)\.com$/.test(site);
   const ks=/(^|\.)(kuaishou|gifshow)\.com$/.test(site);
   const red=/(^|\.)(xiaohongshu|rednote)\.com$/.test(site);
-  const wx=/(^|\.)(channels\.(weixin\.qq|wechat)|finder\.video\.qq)\.com$/.test(site);
   const isPostId=x=>typeof x==='string' && /^[\w-]{6,64}$/.test(x);
   function read(v) {
     const rows=[], visited=new WeakSet();
@@ -64,12 +63,6 @@
         }
         add(obj.mainMvUrls,{source:'mainMvUrls',level:2});
         if(key===ksId && obj.duration>0)durationHint=Number(obj.duration)/1000;
-      }
-      if(wx){
-        const clips=list(obj.objectDesc?.media);
-        const r=clips.length===1 && clips[0];
-        if(r && !r.encrypted && !r.decodeKey && !r.drmType && !r.key && !r.urlToken && r.url)
-          add(r.url,{width:r.width,height:r.height,source:'wxMedia',level:3});
       }
       const audios=list(obj.bitRateAudioList||obj.bit_rate_audio_list||obj.bitrateAudioInfo||
         (tiktok && (obj.player?.audioBitrateList||obj.videoSource?.audioBitrateList)));
@@ -137,7 +130,7 @@
         add(p.manifestUrl,{source:'manifestUrl',level:1});
       }
       for(const obj of [p.awemeInfo,p.aweme,p.awemeDetail,p.videoDetail,p.itemInfo?.itemStruct,
-        p.itemStruct,p.videoData,p.note,p.photo,ks && p.videoInfo,wx && p.feed,wx && p.feedInfo,
+        p.itemStruct,p.videoData,p.note,p.photo,ks && p.videoInfo,
         p.item,p.media,p.data?.awemeInfo,p.data?.videoDetail,p.data,p]){
         info(obj);
         if(matched)break;

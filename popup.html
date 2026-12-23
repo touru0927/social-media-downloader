@@ -8,7 +8,7 @@
 <script src="appearance.js" defer></script>
 <script src="popup.js" defer></script>
 <script src="choices.js" defer></script>
-<link rel="stylesheet" href="share.css"><script src="wx.js" defer></script><script src="share.js" defer></script></head>
+</head>
 <body>
 <header>
   <img class="mark" src="icons/48.png" width="24" height="24" alt="">
@@ -19,7 +19,6 @@
 <div id="sheet">
 <div id="tabs" role="tablist" aria-label="社媒下载器">
   <button role="tab" id="dlTab" aria-selected="true" aria-controls="download">下载设置</button>
-  <button role="tab" id="wxTab" aria-selected="false" aria-controls="wxPane" tabindex="-1">视频号</button>
   <button role="tab" id="appTab" aria-selected="false" aria-controls="app" tabindex="-1">应用设置</button>
 </div>
 <main>
@@ -61,24 +60,6 @@
   </div>
 
 </section>
-<section id="wxPane" role="tabpanel" aria-labelledby="wxTab" hidden>
-<form id="wxForm" class="wxForm">
-  <div class="linkBox">
-    <textarea id="link" aria-label="视频号链接" aria-describedby="wxPrivacy feedback" spellcheck="false" autocomplete="off" maxlength="8192" placeholder="粘贴分享文案、作品链接或视频直链"></textarea>
-    <button id="clear" type="reset" aria-label="清空" title="清空" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor" stroke="none"/><path d="m7.4 7.4 5.2 5.2m0-5.2-5.2 5.2" stroke="var(--card)"/></svg></button>
-  </div>
-  <div class="wxMessages" role="status" aria-live="polite">
-    <div id="workTitle"></div>
-    <div class="feedbackBox">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 3a1.6 1.6 0 0 1 2.8 0L18 15a1.6 1.6 0 0 1-1.4 2.4H3.4A1.6 1.6 0 0 1 2 15Z M10 7v4m0 3v.1"/></svg>
-      <p id="feedback"></p>
-      <button id="replaceLink" type="button" hidden>改用视频直链<svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
-    </div>
-  </div>
-  <button id="go" type="submit" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 4.5 4.5L17 5" pathLength="1"/></svg><span>解析下载</span></button>
-  <p id="wxPrivacy">解析短链时仅向腾讯元宝发送链接。</p>
-</form>
-</section>
 <section id="app" role="tabpanel" aria-labelledby="appTab" hidden>
   <div class="list">
   <label class="row"><span><span id="siteLabel">在本站显示下载按钮</span><small id="site"></small></span><input type="checkbox" role="switch" id="enabled"></label>
@@ -89,10 +70,6 @@
   <a id="bili" href="https://www.bilibili.com/" target="_blank" rel="noreferrer" class="row account">
     <div class="avatar"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="m7 2 4 4m6-4-4 4M8 12v3m8-3v3"/></svg></div>
     <span>哔哩哔哩 <b hidden></b><small>未检测</small></span><em>打开官网</em><svg viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>
-  </a>
-  <a id="yuanbao" href="https://yuanbao.tencent.com/" target="_blank" rel="noreferrer" class="row account">
-    <div class="avatar"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 1 14 5c-2.8 2.9-8.6 3.7-12 2l-3 1z"/><path d="M8 12h.3m3.5 0h.3m3.5 0h.3"/></svg></div>
-    <span>腾讯元宝 <b hidden></b><small>未检测</small></span><em>打开官网</em><svg viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>
   </a>
   </div>
   <p id="accountHint">登录后自动记住账号。登录有效期由官网决定。</p>

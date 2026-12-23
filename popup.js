@@ -1,6 +1,6 @@
 const $=s=>document.getElementById(s);
 let state,tab,delay,patternSelection=[0,0];
-for(const id of ['dy','red','ks','bili','wx','tt','ig','yt','fb','x']){
+for(const id of ['dy','red','ks','bili','tt','ig','yt','fb','x']){
   const [name,color]=SZappearance.platforms[id];
   const li=document.createElement('li'),logo=SZappearance.mark(id);
   logo.removeAttribute('role');logo.removeAttribute('aria-label');logo.setAttribute('aria-hidden','true');
@@ -13,10 +13,6 @@ for(const id of ['dy','red','ks','bili','wx','tt','ig','yt','fb','x']){
       const stop=svg('stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',ink);gradient.append(stop);
     }
     logo.prepend(gradient);logo.querySelector('path').setAttribute('fill','url(#instagramInk)');
-  }
-  if(id==='wx'){
-    const copy=logo.cloneNode(true);
-    $('wxTab').prepend(copy);
   }
   li.title=name;li.append(logo,document.createTextNode(name));$('supported').append(li);
 }
@@ -77,7 +73,7 @@ function showPanel(next,direction){
   transitions.set(box,finish);
   (sizing||animations[1]).onfinish=finish;
 }
-const keys=['dlTab','wxTab','appTab'];
+const keys=['dlTab','appTab'];
 let current=0;
 function switchTo(n){
   if(n===current)return;
@@ -92,10 +88,7 @@ function switchTo(n){
   document.dispatchEvent(new CustomEvent('tab-switch',{detail:next.id}));
 }
 for(const [i,k] of keys.entries()){
-  $(k).onclick=e=>{
-    switchTo(i);
-    if(k==='wxTab'&&e.detail)$('link').focus({preventScroll:true});
-  };
+  $(k).onclick=()=>switchTo(i);
   $(k).onkeydown=e=>{
     const j={ArrowLeft:(i+keys.length-1)%keys.length,ArrowRight:(i+1)%keys.length,Home:0,End:keys.length-1}[e.key];
     if(Number.isInteger(j)){e.preventDefault();switchTo(j);$(keys[j]).focus({preventScroll:true});}
@@ -175,7 +168,9 @@ async function load(){
   patternSelection=[prefs.pattern.length,prefs.pattern.length];
   $('floating').checked=!!(await chrome.storage.local.get('floating')).floating;
   [tab]=await chrome.tabs.query({active:true,currentWindow:true});
-  const valid=/^https?:\/\//.test(tab?.url||'');
+  // Do not offer the generic one-page download switch on retired service pages.
+  const valid=/^https?:\/\//.test(tab?.url||'')&&
+    !/(^|\.)(?:weixin\.qq|channels\.wechat|finder\.video\.qq|yuanbao\.tencent)\.com$/i.test(new URL(tab.url).hostname);
   if(valid)state=await chrome.tabs.sendMessage(tab.id,{type:'sz-inspect'},{frameId:0}).catch(()=>null);
   $('site').textContent=state?.site||(valid?new URL(tab.url).hostname+' · 仅本页':'请在网页中打开此设置');
   $('enabled').disabled=!valid;
@@ -226,7 +221,6 @@ $('tokens').onchange=e=>{
   title.setRangeText((a&&!/\s$/.test(title.value.slice(0,a))?' ':'')+'{'+value+'}',a,b,'end');
   e.target.value='';title.focus();title.oninput();
 };
-const accounts=['bili','yuanbao'];
 function paintAccount(key,user,cached=false){
   const el=$(key),online=user?.state==='in',avatar=el.querySelector('.avatar');
   el.classList.toggle('online',online);
@@ -247,26 +241,23 @@ async function refresh(){
   icon.disabled=true;const started=performance.now();
   try{
     const entries=await chrome.storage.session.get(null);
-    const flags=await Promise.all(accounts.map(async key=>{
-
-      const ids=Object.keys(entries).filter(k=>k.startsWith('site-')&&entries[k]===key).map(k=>Number(k.slice(5)));
-      const host=key==='bili'?'www.bilibili.com':'yuanbao.tencent.com';
-      if(tab?.url?.startsWith('https://'+host+'/')&&!ids.includes(tab.id)){
-        await chrome.scripting.executeScript({target:{tabId:tab.id},files:['wx.js','account.js']}).catch(()=>{});
-        ids.push(tab.id);
-      }
-      const answers=await Promise.all(ids.slice(-10).reverse().map(id=>chrome.tabs.sendMessage(id,{type:'sz-show-account',site:key},{frameId:0}).catch(()=>null)));
-      const user=answers.find(r=>r&&['in','out'].includes(r.state));
-      const saved='account-'+key;
-      const cache=!user&&!chrome.extension.inIncognitoContext&&(await chrome.storage.local.get(saved))[saved];
-      paintAccount(key,user||cache||null,!!cache);
-      return !!cache;
-    }));
-    $('accountHint').textContent=flags.some(Boolean)?'已记住上次登录的账号。打开官网即可确认当前状态。':'登录后自动记住账号。登录有效期由官网决定。';
+    const key='bili';
+    const ids=Object.keys(entries).filter(k=>k.startsWith('site-')&&entries[k]===key).map(k=>Number(k.slice(5)));
+    const host='www.bilibili.com';
+    if(tab?.url?.startsWith('https://'+host+'/')&&!ids.includes(tab.id)){
+      await chrome.scripting.executeScript({target:{tabId:tab.id},files:['account.js']}).catch(()=>{});
+      ids.push(tab.id);
+    }
+    const answers=await Promise.all(ids.slice(-10).reverse().map(id=>chrome.tabs.sendMessage(id,{type:'sz-show-account',site:key},{frameId:0}).catch(()=>null)));
+    const user=answers.find(r=>r&&['in','out'].includes(r.state));
+    const saved='account-'+key;
+    const cache=!user&&!chrome.extension.inIncognitoContext&&(await chrome.storage.local.get(saved))[saved];
+    paintAccount(key,user||cache||null,!!cache);
+    $('accountHint').textContent=cache?'已记住上次登录的账号。打开官网即可确认当前状态。':'登录后自动记住账号。登录有效期由官网决定。';
   }finally{setTimeout(()=>{icon.disabled=false;if(rerun){rerun=false;refresh()}},600-(performance.now()-started)%600);}
 }
 chrome.storage.onChanged.addListener((changes,area)=>{
-  if($('appTab').getAttribute('aria-selected')==='true'&&((area==='local'&&accounts.some(key=>'account-'+key in changes))||
+  if($('appTab').getAttribute('aria-selected')==='true'&&((area==='local'&&'account-bili' in changes)||
     (area==='session'&&Object.keys(changes).some(k=>k.startsWith('site-')))))refresh();
 });
 $('refresh').onclick=refresh;

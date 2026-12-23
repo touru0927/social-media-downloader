@@ -10,7 +10,6 @@
     dy:'M12 3v12m-5.5-5.5L12 15l5.5-5.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15',
     ks:'M12 3v12M6.8 10l5.2 5.2 5.2-5.2M5 19.5h14',
     red:'M12 2.7v12.6m-5-5 5 5 5-5M3.5 14.5v3.8a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3.8',
-    wx:'M12 3v13M6.5 10.5 12 16l5.5-5.5M4 20h16',
     tt:'M12 3.5v12m-5.25-5.3L12 15.5l5.25-5.3M4.5 15v3.5c0 .9.6 1.5 1.5 1.5h12c.9 0 1.5-.6 1.5-1.5V15',
     ig:'M12 2.6v13.2m-6-5.9 6 6 6-6M2.5 15v3a3 3 0 0 0 3 3h13a3 3 0 0 0 3-3v-3',
     yt:'M12 3v13m-6-6 6 6 6-6M4 20h16',
@@ -57,7 +56,7 @@
     '.corner.tt{opacity:1;transition:transform .16s linear,opacity .16s linear}.corner.tt:hover{transform:scale(1.08)}'+
     'b{font:inherit;font-size:12px;line-height:1.25;white-space:nowrap}.row b{font-size:14px;padding-right:8px}'+
     '.float{color:white}.float>span{width:37px;height:37px;background:#2c2c2e}'+
-    '.float.yt>span,.float.fb>span,.float.web>span,.float.wx>span{width:35px;height:35px;border-radius:9px}'+
+    '.float.yt>span,.float.fb>span,.float.web>span{width:35px;height:35px;border-radius:9px}'+
     '.float:hover>span{background:#48484a}'+
     '.float.ig>span{width:34px;height:34px}'+
     '.float.red>span{width:23px;height:23px}'+
@@ -179,7 +178,7 @@
       }
     }
     function position(r){
-      const left=['ig','tt','dy','ks','wx','yt','red'].includes(p.id);
+      const left=['ig','tt','dy','ks','yt','red'].includes(p.id);
       const x=Math.max(6,Math.min(innerWidth-45,left?r.left+12:r.right-49));
       const y=Math.max(6,Math.min(r.bottom-41,r.top+12<6?12:r.top+12));
       const pointX=x+18,pointY=y+18;

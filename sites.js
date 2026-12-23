@@ -8,8 +8,6 @@
       '.share-icon,.share-btn,.like-icon,.comment-icon,.video-like,.share-item,[class*="share-button"]', 30, 2.3],
     ['red','小红书',/^(xiaohongshu|rednote)\.com$/, '.note-container,.note-detail-mask,.video-player',
       '.interact-container .share-wrapper,.interact-container .collect-wrapper,.share-wrapper,.like-wrapper,.collect-wrapper,.reds-share', 24, 1.9],
-    ['wx','视频号',/^(channels\.(weixin\.qq|wechat)|finder\.video\.qq)\.com$/, '.feed-item,.finder-feed,.video-container',
-      '.feed-share,.share-btn,.feed-like,.finder-like,.like-btn,[class*="share-icon"],[class*="like-icon"]', 26, 1.9],
     ['tt','TikTok',/^tiktok\.com$/, 'article,[data-e2e="recommend-list-item-container"],[data-e2e="browse-video"]',
       '[data-e2e="share-icon"],[data-e2e="browse-share"],[data-e2e="share-button"],[data-e2e="like-icon"],[data-e2e="comment-icon"],[data-e2e="undefined-icon"]', 24, 2.3],
     ['x','X',/^(x|twitter)\.com$/, 'article,[data-testid="tweet"]',
