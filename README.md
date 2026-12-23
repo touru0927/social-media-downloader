@@ -11,7 +11,6 @@
 
 <p align="center">
   <a href="https://github.com/touru0927/social-media-downloader/releases/download/v1.6.4/social-media-downloader-1.6.4.zip"><strong>下载 ZIP</strong></a>　·　
-  <a href="https://github.com/touru0927/social-media-downloader/releases/download/v1.6.4/social-media-downloader-1080p60.mp4">宣传片下载（60 秒）</a>　·　
   <a href="docs/INSTALL.md">安装指南</a>　·　
   <a href="#下载设置">下载设置</a>　·　
   <a href="#数据处理">数据处理</a>　·　
