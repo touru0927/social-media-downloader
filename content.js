@@ -134,12 +134,42 @@
     const link=root.closest('a[href]')||card.querySelector('a[href*="/video/"],a[href*="/note/"]');
     return [card.dataset.awemeId,link?.pathname||location.pathname].join('|');
   }
+  // Douyin recycles the player independently of its search result. Only a
+  // loaded player with a matching source can arm a new download button.
+  function readyPreview(v){
+    if(!v.isConnected||v.error||v.readyState<1||!v.videoWidth||!v.videoHeight||media.locked(v))return null;
+    if(!v.srcObject){
+      const snapshot=media.preview(v);
+      return snapshot?{snapshot}:null;
+    }
+    // A mirrored stream is usable only with the matching on-demand file.
+    const rows=SZsources.resolve(v);
+    if(!rows.length||!rows.duration||!rows.workId||rows.protected||rows.mismatch)return null;
+    const data=SZalbum.inspect(v);
+    return !data.protected&&(!data.workId||data.workId===rows.workId)?{snapshot:null}:null;
+  }
+  function retainedPreview(item){
+    if(!item.snapshot||!item.key||item.key==='|'+location.pathname||media.locked(item.v))return false;
+    if(item.v.isConnected||item.root.querySelector('video'))return false;
+    return !item.src||!media.raw(item.v)||item.src===media.raw(item.v);
+  }
   function useCard(item,invert){
     if(!item.root.isConnected||disposed||!enabled)return;
     if(item.abort)return cancel(item);
     if(item.key!==cardKey(item.root))return ui.notify('作品已切换，请重新点击下载');
     const v=item.v;
     const attached=v.isConnected&&item.root.contains(v)&&site.usable(v);
+    if(site.id==='dy'){
+      if(attached&&item.src===media.raw(v)){
+        const ready=readyPreview(v);
+        if(ready){
+          item.snapshot=ready.snapshot;
+          return run(item,invert,!item.snapshot);
+        }
+      }else if(retainedPreview(item))return run(item,invert);
+      remove(item);schedule(30);
+      return;
+    }
     if(attached){
       if(item.src!==media.raw(v))return ui.notify('正在切换预览，请稍后点击下载');
       item.snapshot=media.preview(v);
@@ -178,6 +208,7 @@
     if(!chrome.runtime?.id) return dispose();
     if(!enabled) return;
     const photos=SZalbum.targets();
+    const photoCards=new Set(site.id==='dy'?photos.map(v=>v.closest(cardSelector)).filter(Boolean):[]);
     const anchors=new Set(photos.filter(el=>el.localName!=='img').map(el=>el.closest('.note-item,[data-note-id]')).filter(Boolean));
     const videos=Array.from(document.querySelectorAll('video')).filter(v=>!anchors.size||!anchors.has(v.closest('.note-item,[data-note-id]')));
     // Some feeds leave a second mirrored stream over their real file player.
@@ -232,10 +263,16 @@
       const r=rect(v);
       if(!r || document.fullscreenElement===v) continue;
       seen.add(v);
+      const dySearch=site.id==='dy'&&site.isPreview(v);
+      if(dySearch&&v.localName==='img'&&(!v.complete||!v.naturalWidth||!v.naturalHeight))continue;
       const card=(!overlay||site.id==='dy')&&site.previewSlot(v);
+      if(dySearch&&v.localName==='video'&&!card)continue;
       if(card){
         const root=card.bar;
         if(seen.has(root))continue;
+        const old=items.get(root);
+        const ready=dySearch&&!old?.abort?readyPreview(v):null;
+        if(dySearch&&!old?.abort&&!ready)continue;
         const previous=items.get(v);
         if(previous&&!previous.abort)remove(previous);
         seen.add(root);bars.add(root);
@@ -251,14 +288,15 @@
           }
           // Re-inserting the host during a pointer press loses the click.
           // Keep the initial offset while this preview zooms or is replaced.
-          if(site.id!=='dy'||!it.slot||!overCard(root))it.slot=card;
+          if(ready)it.snapshot=ready.snapshot;
+          if(site.id!=='dy'||!it.slot||!overCard(root)||it.slot.sample!==v)it.slot=card;
           const pos=it.slot.x+','+it.slot.y;
           if(it.btn.host.parentElement!==root||it.pos!==pos&&site.id!=='dy'){
             it.btn.mount(it.slot);it.pos=pos;
           }
           it.btn.pin(it.slot);
           // Read metadata only while the pointer is on this one preview.
-          if(overCard(root)&&!it.snapshot)it.snapshot=media.preview(v);
+          if(!dySearch&&overCard(root)&&!it.snapshot)it.snapshot=media.preview(v);
         }
         continue;
       }
@@ -287,6 +325,7 @@
 
       }
       if(slot){
+        if(dySearch&&slot.kind==='preview')btn.pin(slot);
         btn.align(slot);
         const b=btn.host.getBoundingClientRect(), a=slot.bar.getBoundingClientRect();
         const wrappedX=site.id==='x'&&slot.kind==='row'&&(
@@ -314,6 +353,7 @@
     for(const item of items.values()){
       if(seen.has(item.root||item.v)) continue;
       if(item.card&&(!overlay||site.id==='dy')&&item.root.isConnected&&item.key===cardKey(item.root)&&
+         (site.id!=='dy'||item.abort||(!photoCards.has(item.root.closest(cardSelector))&&retainedPreview(item)))&&
          !document.fullscreenElement&&(overCard(item.root)||item.btn.host.matches(':focus-within'))&&item.root.getClientRects().length&&
          !new URLSearchParams(location.search).has('modal_id')&&!document.querySelector('[role="dialog"][aria-modal="true"]')){
         if(item.btn.host.parentElement!==item.root)item.btn.mount(item.slot);
@@ -372,8 +412,11 @@
   globalThis.SZcontroller=scan;
   chrome.storage.local.get([key,'floating']).then(prefs=>{
     changes.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','poster','hidden']});
-    for(const type of ['loadedmetadata','play','playing','emptied','loadstart','fullscreenchange','visibilitychange','resize','pageshow'])
+    for(const type of ['loadedmetadata','loadeddata','play','playing','emptied','loadstart','fullscreenchange','visibilitychange','resize','pageshow'])
       window.addEventListener(type,()=>schedule(30),observe);
+    if(site.id==='dy')window.addEventListener('load',e=>{
+      if(e.target.localName==='img'&&site.isPreview(e.target))schedule(40);
+    },observe);
     if(['dy','tt'].includes(site.id)){
       const track=e=>{point={x:e.clientX,y:e.clientY}};
       window.addEventListener('pointermove',track,observe);
@@ -381,7 +424,7 @@
         track(e);
         for(const item of items.values()){
           if(!item.card||item.abort||!item.root.contains(e.target)||!item.root.contains(item.v))continue;
-          if(!item.snapshot&&item.key===cardKey(item.root)&&item.src===media.raw(item.v)&&site.usable(item.v)){
+          if(site.id!=='dy'&&!item.snapshot&&item.key===cardKey(item.root)&&item.src===media.raw(item.v)&&site.usable(item.v)){
             item.snapshot=media.preview(item.v)||item.snapshot;
           }
         }

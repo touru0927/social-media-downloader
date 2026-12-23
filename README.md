@@ -6,11 +6,12 @@
 
 <p align="center">
   在作品旁点一下下载箭头，选择画质，保存视频、音频或图集。<br>
-  <strong>1.6.3</strong>　·　Chrome / Edge　·　源码公开，限非商用
+  <strong>1.6.4</strong>　·　Chrome / Edge　·　源码公开，限非商用
 </p>
 
 <p align="center">
-  <a href="https://github.com/touru0927/social-media-downloader/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>　·　
+  <a href="https://github.com/touru0927/social-media-downloader/releases/download/v1.6.4/social-media-downloader-1.6.4.zip"><strong>下载 ZIP</strong></a>　·　
+  <a href="https://github.com/touru0927/social-media-downloader/releases/download/v1.6.4/social-media-downloader-1080p60.mp4">宣传片下载（60 秒）</a>　·　
   <a href="docs/INSTALL.md">安装指南</a>　·　
   <a href="#下载设置">下载设置</a>　·　
   <a href="#数据处理">数据处理</a>　·　
@@ -22,7 +23,7 @@
 | 浏览场景 | 适配平台 | 去哪里找下载箭头 |
 | --- | --- | --- |
 | 播放器 | 哔哩哔哩、YouTube | 移入视频，查看底部控制栏。观看 Shorts 时查看右侧操作栏。 |
-| 短视频 | 抖音、快手、TikTok | 查看分享按钮附近。浏览预览卡片时，先将鼠标移入画面。 |
+| 短视频 | 抖音、快手、TikTok | 查看分享按钮附近。抖音搜索页请移入作品，预览就绪后在卡片右上角点击下载箭头。 |
 | 笔记和帖子 | 小红书、Instagram、Facebook、X | 查看作品操作栏或画面角落。需要完整图集时，先打开单篇详情。 |
 
 菜单会跟随网页的明暗主题和平台配色。下图使用示例素材展示同一个下载入口在两种作品里的样子。
@@ -35,7 +36,7 @@
 
 ## 安装
 
-1. [下载项目 ZIP](https://github.com/touru0927/social-media-downloader/archive/refs/heads/main.zip)，解压并保留文件夹。源码可直接加载，无需编译。
+1. [下载扩展 ZIP](https://github.com/touru0927/social-media-downloader/releases/download/v1.6.4/social-media-downloader-1.6.4.zip)，将所有文件解压到一个单独的文件夹，长期保留该文件夹。
 2. 在地址栏输入 `chrome://extensions/` 或 `edge://extensions/`，打开「开发者模式」。
 3. 点击「加载已解压的扩展程序」或「加载解压缩的扩展」，选择**直接包含 `manifest.json` 的文件夹**，然后刷新原来的作品页。
 

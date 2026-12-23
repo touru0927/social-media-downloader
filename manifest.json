@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "社媒下载器",
   "short_name": "社媒下载器",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "description": "跨平台视频下载。支持哔哩哔哩、抖音、快手、小红书、TikTok、X、Instagram、YouTube 和 Facebook，可下载视频、图片和图集，在本机合并音画。",
   "minimum_chrome_version": "120",
   "permissions": [

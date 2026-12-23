@@ -56,6 +56,7 @@
     '.corner.tt{opacity:1;transition:transform .16s linear,opacity .16s linear}.corner.tt:hover{transform:scale(1.08)}'+
     'b{font:inherit;font-size:12px;line-height:1.25;white-space:nowrap}.row b{font-size:14px;padding-right:8px}'+
     '.float{color:white}.float>span{width:37px;height:37px;background:#2c2c2e}'+
+    '.float.dy{border-radius:50%}.float.dy:focus:not(:focus-visible){outline:none}.float.dy:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #12141a99}'+
     '.float.yt>span,.float.fb>span,.float.web>span{width:35px;height:35px;border-radius:9px}'+
     '.float:hover>span{background:#48484a}'+
     '.float.ig>span{width:34px;height:34px}'+
@@ -173,12 +174,14 @@
       if(slot?.kind!=='preview'||p.id!=='dy'||!host.isConnected)return;
       const b=slot.bar.getBoundingClientRect(),h=host.getBoundingClientRect();
       if(!h.width||!h.height)return;
-      for(const [axis,value] of [['left',b.left+slot.x-h.left],['top',b.top+slot.y-h.top]]){
+      const left=b.left+Math.max(6,b.width-h.width-12);
+      for(const [axis,value] of [['left',left-h.left],['top',b.top+slot.y-h.top]]){
         if(Math.abs(value)>.5)host.style.setProperty(axis,(parseFloat(host.style[axis])+value)+'px','important');
       }
     }
     function position(r){
-      const left=['ig','tt','dy','ks','yt','red'].includes(p.id);
+      const search=p.id==='dy'&&host.dataset.album&&SZsite.isPreview(host);
+      const left=!search&&['ig','tt','dy','ks','yt','red'].includes(p.id);
       const x=Math.max(6,Math.min(innerWidth-45,left?r.left+12:r.right-49));
       const y=Math.max(6,Math.min(r.bottom-41,r.top+12<6?12:r.top+12));
       const pointX=x+18,pointY=y+18;
