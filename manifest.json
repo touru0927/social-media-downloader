@@ -1,0 +1,132 @@
+{
+  "manifest_version": 3,
+  "name": "社媒下载器",
+  "short_name": "社媒下载器",
+  "version": "1.6.2",
+  "description": "跨平台视频下载。支持哔哩哔哩、抖音、快手、小红书、视频号、TikTok、X、Instagram、YouTube 和 Facebook，可下载视频、图片和图集，在本机合并音画。",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": ["https://channels.weixin.qq.com/*", "https://channels.wechat.com/*", "https://finder.video.qq.com/*", "https://yuanbao.tencent.com/*"],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "社媒下载器",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.douyin.com/*",
+        "https://*.iesdouyin.com/*",
+        "https://*.kuaishou.com/*",
+        "https://*.gifshow.com/*",
+        "https://*.xiaohongshu.com/*",
+        "https://*.rednote.com/*",
+        "https://*.channels.weixin.qq.com/*",
+        "https://*.channels.wechat.com/*",
+        "https://*.finder.video.qq.com/*",
+        "https://*.tiktok.com/*",
+        "https://*.x.com/*",
+        "https://*.twitter.com/*",
+        "https://*.instagram.com/*",
+        "https://*.youtube.com/*",
+        "https://*.youtube-nocookie.com/*",
+        "https://*.facebook.com/*",
+        "https://*.fb.watch/*",
+        "https://www.bilibili.com/video/*",
+        "https://m.bilibili.com/video/*"
+      ],
+      "js": [
+        "sites.js",
+        "sources.js",
+        "prefs.js",
+        "album.js",
+        "tracks.js",
+        "media.js",
+        "appearance.js",
+        "picker.js",
+        "ui.js",
+        "content.js",
+        "embedded.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.douyin.com/*",
+        "https://*.iesdouyin.com/*",
+        "https://*.kuaishou.com/*",
+        "https://*.gifshow.com/*",
+        "https://*.xiaohongshu.com/*",
+        "https://*.rednote.com/*",
+        "https://*.channels.weixin.qq.com/*",
+        "https://*.channels.wechat.com/*",
+        "https://*.finder.video.qq.com/*",
+        "https://*.tiktok.com/*",
+        "https://*.x.com/*",
+        "https://*.twitter.com/*",
+        "https://*.instagram.com/*",
+        "https://*.youtube.com/*",
+        "https://*.youtube-nocookie.com/*",
+        "https://*.facebook.com/*",
+        "https://*.fb.watch/*",
+        "https://www.bilibili.com/video/*",
+        "https://m.bilibili.com/video/*"
+      ],
+      "js": [
+        "player.js",
+        "post.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://*.youtube.com/*", "https://*.youtube-nocookie.com/*", "https://*.xiaohongshu.com/*", "https://*.rednote.com/*", "https://*.douyin.com/*", "https://*.iesdouyin.com/*", "https://*.tiktok.com/*"],
+      "js": ["segments.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["https://www.bilibili.com/*", "https://yuanbao.tencent.com/*"],
+      "js": ["wx.js", "account.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "hls.js",
+        "vendor/mediabunny.min.mjs",
+        "vendor/playlists.mjs"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ]
+}

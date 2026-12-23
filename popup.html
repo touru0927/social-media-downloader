@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社媒下载器 · 设置</title>
+<link rel="stylesheet" href="popup.css">
+<script src="prefs.js" defer></script>
+<script src="appearance.js" defer></script>
+<script src="popup.js" defer></script>
+<script src="choices.js" defer></script>
+<link rel="stylesheet" href="share.css"><script src="wx.js" defer></script><script src="share.js" defer></script></head>
+<body>
+<header>
+  <img class="mark" src="icons/48.png" width="24" height="24" alt="">
+  <h1>社媒下载器</h1><span id="version"></span>
+  <span role="status" id="status"></span>
+  <button id="folder" class="icon" aria-label="打开下载文件夹" title="打开下载文件夹"><svg viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg></button>
+</header>
+<div id="sheet">
+<div id="tabs" role="tablist" aria-label="社媒下载器">
+  <button role="tab" id="dlTab" aria-selected="true" aria-controls="download">下载设置</button>
+  <button role="tab" id="wxTab" aria-selected="false" aria-controls="wxPane" tabindex="-1">视频号</button>
+  <button role="tab" id="appTab" aria-selected="false" aria-controls="app" tabindex="-1">应用设置</button>
+</div>
+<main>
+<section role="tabpanel" aria-labelledby="dlTab" id="download">
+  <div class="list">
+  <label class="row">
+    <span>下载方式</span>
+    <select id="mode" aria-label="下载方式"><option value="ask">每次选择</option><option value="direct">直接下载</option></select>
+    
+  </label>
+  <label class="row">
+    <span>默认画质</span>
+    <select id="quality" aria-label="首选画质">
+      <option value="0">最高可用</option><option value="2160">2160p</option><option value="1440">1440p</option>
+      <option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option>
+    </select>
+  </label>
+  <label class="row">
+    <span>默认格式</span>
+    <select id="format" aria-label="下载格式">
+      <option value="source">保留原格式</option><option value="mp4">视频 MP4</option><option value="m4a">仅音频 M4A</option>
+    </select>
+  </label>
+  </div>
+  <div class="list files">
+    <div class="row field">
+      <label for="dir">下载位置</label>
+      <div class="inputwrap path"><span>下载 /</span><input id="dir" aria-describedby="dirError" maxlength="82" placeholder="子文件夹（可选）" autocomplete="off"></div>
+    </div>
+    <div class="row field">
+      <label for="pattern">文件命名</label>
+      <div class="inputwrap"><input id="pattern" maxlength="100" placeholder="{标题}" spellcheck="false" autocomplete="off">
+      <select id="tokens" aria-label="插入命名字段"><option value="">插入字段</option><option>标题</option><option>作者</option><option>平台</option><option>日期</option><option>编号</option></select></div>
+    </div>
+  </div>
+  <p id="dirError" role="alert" hidden>请检查文件夹名，去掉特殊字符或空目录。</p>
+  <div class="examples"><p id="example"></p>
+    <div><button type="button" id="location">更改默认目录 <svg viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></button><i aria-hidden="true">·</i><button id="resetName">恢复默认</button></div>
+  </div>
+
+</section>
+<section id="wxPane" role="tabpanel" aria-labelledby="wxTab" hidden>
+<form id="wxForm" class="wxForm">
+  <div class="linkBox">
+    <textarea id="link" aria-label="视频号链接" aria-describedby="wxPrivacy feedback" spellcheck="false" autocomplete="off" maxlength="8192" placeholder="粘贴分享文案、作品链接或视频直链"></textarea>
+    <button id="clear" type="reset" aria-label="清空" title="清空" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor" stroke="none"/><path d="m7.4 7.4 5.2 5.2m0-5.2-5.2 5.2" stroke="var(--card)"/></svg></button>
+  </div>
+  <div class="wxMessages" role="status" aria-live="polite">
+    <div id="workTitle"></div>
+    <div class="feedbackBox">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.6 3a1.6 1.6 0 0 1 2.8 0L18 15a1.6 1.6 0 0 1-1.4 2.4H3.4A1.6 1.6 0 0 1 2 15Z M10 7v4m0 3v.1"/></svg>
+      <p id="feedback"></p>
+      <button id="replaceLink" type="button" hidden>改用视频直链<svg viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></svg></button>
+    </div>
+  </div>
+  <button id="go" type="submit" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 4.5 4.5L17 5" pathLength="1"/></svg><span>解析下载</span></button>
+  <p id="wxPrivacy">解析短链时仅向腾讯元宝发送链接。</p>
+</form>
+</section>
+<section id="app" role="tabpanel" aria-labelledby="appTab" hidden>
+  <div class="list">
+  <label class="row"><span><span id="siteLabel">在本站显示下载按钮</span><small id="site"></small></span><input type="checkbox" role="switch" id="enabled"></label>
+  <label class="row"><span>固定到画面角落<small>关闭时，优先放在网页操作栏</small></span><input type="checkbox" role="switch" id="floating"></label>
+  </div>
+  <div class="group"><h2>网站账号</h2><button id="refresh" title="重新检测登录状态" aria-label="重新检测登录状态"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 5v6h-6"/></svg></button></div>
+  <div class="list">
+  <a id="bili" href="https://www.bilibili.com/" target="_blank" rel="noreferrer" class="row account">
+    <div class="avatar"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="4"/><path d="m7 2 4 4m6-4-4 4M8 12v3m8-3v3"/></svg></div>
+    <span>哔哩哔哩 <b hidden></b><small>未检测</small></span><em>打开官网</em><svg viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>
+  </a>
+  <a id="yuanbao" href="https://yuanbao.tencent.com/" target="_blank" rel="noreferrer" class="row account">
+    <div class="avatar"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 1 1 14 5c-2.8 2.9-8.6 3.7-12 2l-3 1z"/><path d="M8 12h.3m3.5 0h.3m3.5 0h.3"/></svg></div>
+    <span>腾讯元宝 <b hidden></b><small>未检测</small></span><em>打开官网</em><svg viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg>
+  </a>
+  </div>
+  <p id="accountHint">登录后自动记住账号。登录有效期由官网决定。</p>
+</section>
+</main>
+</div>
+  <section class="platforms" aria-labelledby="supportedTitle">
+    <h2 id="supportedTitle">适配平台</h2>
+    <ul id="supported"></ul>
+  </section>
+</body>
+</html>
