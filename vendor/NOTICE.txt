@@ -20,7 +20,5 @@ and Apache license appear in playlists-LICENSE.txt and Apache-2.0.txt.
 Platform marks in appearance.js (paths only, scaled and coloured locally)
 Simple Icons contributors, CC0-1.0, https://github.com/simple-icons/simple-icons
 bilibili, facebook, instagram, kuaishou, tiktok, x, xiaohongshu, youtube.
-Remix Icon contributors, wechat-channels-fill, Apache-2.0 (see Apache-2.0.txt)
-https://github.com/cyberalien/RemixIcon
-Path data via Iconify https://github.com/iconify/icon-sets (simple-icons and ri).
+Path data via Iconify https://github.com/iconify/icon-sets (simple-icons).
 All trademarks belong to their respective owners.
