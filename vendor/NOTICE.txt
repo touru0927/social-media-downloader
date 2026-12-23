@@ -1,0 +1,26 @@
+Mediabunny 1.66.8
+Copyright (c) Vanilagy and contributors
+License: Mozilla Public License 2.0 (see mediabunny-LICENSE.txt)
+
+The unmodified browser distribution dist/bundles/mediabunny.min.mjs
+is included in this folder. The original TypeScript source is available
+in the src/ folder of the matching published package:
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.8.tgz
+
+Project: https://github.com/Vanilagy/mediabunny
+License: https://mozilla.org/MPL/2.0/
+
+Video.js playlist readers
+https://github.com/videojs/m3u8-parser (7.2.1, Apache-2.0)
+https://github.com/videojs/mpd-parser (1.4.1, Apache-2.0)
+Browser build in playlists.mjs uses native DOMParser and is bundled
+and minified with esbuild. The package notices, dependency licenses
+and Apache license appear in playlists-LICENSE.txt and Apache-2.0.txt.
+
+Platform marks in appearance.js (paths only, scaled and coloured locally)
+Simple Icons contributors, CC0-1.0, https://github.com/simple-icons/simple-icons
+bilibili, facebook, instagram, kuaishou, tiktok, x, xiaohongshu, youtube.
+Remix Icon contributors, wechat-channels-fill, Apache-2.0 (see Apache-2.0.txt)
+https://github.com/cyberalien/RemixIcon
+Path data via Iconify https://github.com/iconify/icon-sets (simple-icons and ri).
+All trademarks belong to their respective owners.
